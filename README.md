@@ -20,12 +20,17 @@ YouTube再生リストから曲を読み込み、Discordのボイスチャンネ
    ```
    pip install -r requirements.txt
    ```
-2. `.env` ファイルをプロジェクトルートに作成し、Botトークンを設定
+2. Discord Developer Portalでのアプリ／Bot設定
+   1. [Discord Developer Portal](https://discord.com/developers/applications) にアクセスし、「New Application」から新しいアプリケーションを作成
+   2. 左メニューの「Bot」からBotを追加し、「Reset Token」でBotトークンを発行（後述の`.env`で使用）
+   3. 同じ「Bot」画面の「Privileged Gateway Intents」で **MESSAGE CONTENT INTENT** を有効化（本Botはメッセージ本文を解答判定に使用するため必須）
+   4. 左メニューの「OAuth2」→「URL Generator」で、SCOPESに `bot`・`applications.commands` を、BOT PERMISSIONSに `Send Messages` `Connect` `Speak` などボイスチャンネル参加・発言に必要な権限を選択し、生成されたURLからBotを対象サーバーに招待
+3. `.env` ファイルをプロジェクトルートに作成し、Botトークンを設定
    ```
    DISCORD_TOKEN=あなたのBotトークン
    ```
    （必要に応じて `FFMPEG_PATH` でffmpeg実行ファイルのパスを指定可能）
-3. Botを起動
+4. Botを起動
    ```
    python music_bot.py
    ```
