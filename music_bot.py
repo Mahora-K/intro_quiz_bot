@@ -40,6 +40,10 @@ YDL_FLAT_OPTS = {
     "extract_flat": "in_playlist",
     "skip_download": True,
     "ignoreerrors": True,
+    "playlistend": 3000,
+    # YouTubeのプレイリストページ(webpage)経由だとページネーションのcontinuationが
+    # 途中(実測で100件前後)で途切れてしまうため、API(browse)を直接叩かせて全件取得する
+    "extractor_args": {"youtubetab": {"skip": ["webpage"]}},
     "js_runtimes": {"node": {}},
 }
 
